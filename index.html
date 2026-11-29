@@ -12,7 +12,7 @@ body{background:radial-gradient(circle at 10% 10%,#00d2b840,transparent 40%),lin
 .app{background:#13171ef0;border-radius:18px;border:1px solid #00d2b850;overflow:hidden}
 .sd{padding:15px;border-bottom:1px solid #00d2b830;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#00d2b820,transparent)}
 .av{width:52px;height:52px;border-radius:13px;border:2px solid #00D2B8;overflow:hidden;flex-shrink:0;background:#000}.av img{width:100%;height:100%;object-fit:cover}
-h1{font-size:19px;font-weight:900}.sb{font-size:12px;color:#00D2B8;font-weight:700}.di{display:none}.mn{padding:15px}
+h1{font-size:19px;font-weight:900}.sb{font-size:12px;color:#00D2B8;font-weight:700}.di{display:none}.mn{padding:15px 15px 0;display:flex;flex-direction:column}
 .tb{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0A0D12;padding:4px;border-radius:10px;border:1px solid #2A303C;margin-bottom:12px}
 .t{padding:8px;border:0;border-radius:7px;background:none;color:#8E95A5;font-size:13px;font-weight:800;cursor:pointer}.t.on{background:#00D2B8;color:#000}
 .fg{margin-bottom:11px;position:relative}
@@ -26,7 +26,13 @@ input:focus,textarea:focus{border-color:#00D2B8}textarea{resize:vertical;min-hei
 .btn{width:100%;padding:13px;border:0;border-radius:11px;background:#00D2B8;color:#000;font-size:15px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.6}
 .ok{display:none;text-align:center;padding:25px 10px}.ok h2{color:#00D2B8;margin-bottom:6px}.ok p{color:#9CA3AF;font-size:13px;margin-bottom:15px}
 .ic{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2}
-@media(min-width:768px){.w{max-width:800px}.nl{width:220px;margin-bottom:14px}.app{display:grid;grid-template-columns:240px 1fr}.sd{flex-direction:column;align-items:flex-start;justify-content:space-between;border-bottom:0;border-right:1px solid #00d2b830;padding:20px}.av{width:76px;height:76px;margin-bottom:10px}h1{font-size:22px}.di{display:block;margin-top:12px;font-size:12px;color:#9CA3AF;line-height:1.4}.mn{padding:20px}}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px -15px 0;padding:10px 15px 12px;background:#0A0D12;border-top:1px solid #2A303C}
+.nv{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;border-radius:10px;border:1px solid transparent;background:none;font-size:12px;font-weight:800;cursor:pointer}
+.nv.on{color:#00D2B8;background:#00d2b815;border-color:#00d2b840}
+.nv.lk{color:#5A6272;cursor:not-allowed;opacity:.75}
+.nv svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.bdg{position:absolute;top:-7px;background:#2563EB;color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 2px 6px #2563eb80}
+@media(min-width:768px){.w{max-width:800px}.nl{width:220px;margin-bottom:14px}.app{display:grid;grid-template-columns:240px 1fr}.sd{flex-direction:column;align-items:flex-start;justify-content:space-between;border-bottom:0;border-right:1px solid #00d2b830;padding:20px}.av{width:76px;height:76px;margin-bottom:10px}h1{font-size:22px}.di{display:block;margin-top:12px;font-size:12px;color:#9CA3AF;line-height:1.4}.mn{padding:20px 20px 0}.nav{margin:18px -20px 0;padding:10px 20px 12px}}
 </style>
 </head>
 <body>
@@ -35,14 +41,19 @@ input:focus,textarea:focus{border-color:#00D2B8}textarea{resize:vertical;min-hei
 <div class="mn"><form id="f" autocomplete="off">
 <div class="tb"><button type="button" class="t on" onclick="setT('Жалоба',this)">Жалоба</button><button type="button" class="t" onclick="setT('Предложение',this)">Предложение</button></div><input type="hidden" id="tp" value="Жалоба">
 <div class="fg"><label>Ваш регион</label><input id="rg" value="Пермский край" required></div>
-<div class="fg"><label>Район</label><input id="rn" placeholder="Ленинский, Свердловский или округ..." required><button type="button" class="geo" id="rb" onclick="getDist()"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Определить район</span></button></div>
+<div class="fg"><label>Район</label><input id="rn" placeholder="Ленинский, Свердловский или округ..." required><button type="button" class="geo" id="rb" onclick="getDist()"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Определить регион и район</span></button></div>
 <div class="fg"><label><span class="n">1</span>Адрес или координаты</label><input id="ad" placeholder="Пермь, ул. Ленина, 42, у остановки..." required><button type="button" class="geo" id="gb" onclick="getGeo()"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Мои координаты</span></button></div>
 <div class="fg"><label><span class="n">2</span><span id="l2">Фото или видео (1–2 файла)</span></label><div class="fl" id="fl" onclick="fi.click()"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span id="ft">Прикрепить фото/видео</span><input type="file" id="fi" hidden multiple accept="image/*,video/*"></div></div>
 <div class="fg"><label><span class="n">3</span><span id="l3">Что случилось и как давно</span></label><textarea id="ds" placeholder="Лёд у подъезда, третий день, люди падают..." required></textarea></div>
 <div class="fg"><label><span class="n">4</span><span id="l4">Сколько человек жалуется</span></label><input id="cn" placeholder="1, 4 или весь подъезд" required></div>
 <div class="wn">Почту, телефон, ФИО и паспорт не спрашиваем</div>
 <button class="btn" id="bt">Отправить обращение</button>
-</form><div class="ok" id="ok"><h2>Обращение принято!</h2><p>Данные переданы в Пермский штаб партии.</p><button class="btn" onclick="f.reset();rg.value='Пермский край';ft.textContent='Прикрепить фото/видео';ok.style.display='none';f.style.display='block'">Отправить ещё</button></div></div></div></div>
+</form><div class="ok" id="ok"><h2>Обращение принято!</h2><p>Данные переданы в Пермский штаб партии.</p><button class="btn" onclick="f.reset();rg.value='Пермский край';ft.textContent='Прикрепить фото/видео';ok.style.display='none';f.style.display='block'">Отправить ещё</button></div>
+<div class="nav">
+  <button type="button" class="nv on"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Сообщить</span></button>
+  <button type="button" class="nv lk" disabled><span class="bdg">Скоро</span><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg><span>Кадры</span></button>
+</div>
+</div></div></div>
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzNb0U-VCxBImVSnH50CcuZvhnGoFx_g6CG4CUVETp0sI0YgEwDNL7eegNSogUPRdzP/exec';
 const setT=(v,b)=>{tp.value=v;document.querySelectorAll('.t').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=v==='Предложение';l2.textContent=p?'Фото или схема (необязательно)':'Фото или видео (1–2 файла)';l3.textContent=p?'Суть предложения или идеи':'Что случилось и как давно';ds.placeholder=p?'Опишите, что нужно улучшить или построить...':'Лёд у подъезда, третий день, люди падают...';l4.textContent=p?'Сколько человек поддерживает':'Сколько человек жалуется'};
