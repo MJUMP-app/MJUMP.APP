@@ -26,7 +26,7 @@ body{background:#F3F4F6;color:var(--d);font-size:14px;padding-bottom:84px}.app{m
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:20;align-items:flex-end;justify-content:center}
 .box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
 label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}input.f,select.f,textarea.f{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:11px;font-size:16px;outline:none}
-.gps-row{display:flex;gap:8px;align-items:center}.gps-btn{background:var(--pl);color:#008F88;border:1.5px solid #99F6E4;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.gps-row{display:flex;gap:8px;align-items:center}.gps-btn{background:var(--pl);color:#008F88;border:1.5px solid #99F6E4;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 </style></head><body><div class="app">
 <div class="cover"><span class="badge"><span class="nl-logo"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5l7 7 7-7v14"/></svg></span>НОВЫЕ ЛЮДИ • ПРИЕМНАЯ ГД РФ</span><div class="ava">НПБ</div></div>
 <div class="head"><h1>Новая помощь бизнесу</h1><div class="loc">Пермский край • Юридическая поддержка предпринимателей</div></div>
@@ -40,7 +40,7 @@ label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}input.f,sel
 
 <div class="modal" id="mod"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Оформление заявки</h3><button onclick="mod.style.display='none'" style="background:none;border:none;font-size:22px;cursor:pointer">×</button></div>
 <div id="chosen" style="font-size:12.5px;color:#008F88;background:var(--pl);padding:8px 11px;border-radius:10px;margin-bottom:8px"></div>
-<label>Город / округ Пермского края *</label><div class="gps-row"><select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select><button type="button" class="gps-btn" id="rb" onclick="getDist()">📍 По GPS</button></div>
+<label>Город / округ Пермского края *</label><div class="gps-row"><select class="f" id="city"><option>г. Пермь</option><option>г. Березники</option><option>г. Соликамск</option><option>г. Чайковский</option><option>г. Кунгур</option><option>г. Лысьва</option><option>Другой округ края</option></select><button type="button" class="gps-btn" id="rb" onclick="getDist()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>По GPS</span></button></div>
 <label>Ваше имя *</label><input class="f" id="nm" placeholder="Иван Петров"><label>Телефон / Telegram *</label><input class="f" id="tel" placeholder="+7 (900) 000-00-00">
 <label>Кратко опишите ситуацию</label><textarea class="f" id="desc" style="height:68px" placeholder="Детали вопроса..."></textarea>
 <label style="display:flex;gap:8px;font-weight:400;color:var(--m);margin:10px 0"><input type="checkbox" id="ok" checked style="width:16px">Согласен на обработку ПДн (152-ФЗ)</label>
@@ -69,19 +69,30 @@ function render(){
 function tog(t){sel.has(t)?sel.delete(t):sel.add(t);cnt.textContent=sel.size;bar.style.display=sel.size?'flex':'none';render()}
 function openForm(extra){if(extra)sel.add(extra);chosen.textContent='Выбрано: '+[...sel].join(', ');mod.style.display='flex'}
 function getDist(){
+  const s=rb.querySelector('span');
   if(!navigator.geolocation)return alert('Нет доступа к GPS');
-  rb.textContent='...';
+  s.textContent='...';
   navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=p.coords.latitude,lon=p.coords.longitude;
+    let dist='';
     try{
-      const r=await fetch(`https://openstreetmap.org{p.coords.latitude}&lon=${p.coords.longitude}&accept-language=ru`);
-      const d=await r.json(),a=d.address||{},dist=a.city_district||a.district||a.county||a.municipality||a.city||a.town||'';
-      if(dist){
-        let opt=[...city.options].find(o=>o.text.toLowerCase().includes(dist.toLowerCase()));
-        if(!opt){opt=new Option(dist,dist);city.add(opt)}
-        city.value=opt.value;rb.textContent='✓ Готово';
-      }else{rb.textContent='📍 По GPS';alert('Не удалось определить округ')}
-    }catch(e){rb.textContent='📍 По GPS';alert('Ошибка сети')}
-  },()=>{rb.textContent='📍 По GPS';alert('Разрешите доступ к геолокации')});
+      const r=await fetch('https://nominatim.'+'openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lon+'&accept-language=ru');
+      const d=await r.json(),a=d.address||{};
+      dist=a.city_district||a.district||a.county||a.municipality||a.city||a.town||'';
+    }catch(e){}
+    if(!dist){
+      try{
+        const r2=await fetch('https://api.bigdatacloud.'+'net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=ru');
+        const d2=await r2.json();
+        dist=d2.locality||d2.city||'';
+      }catch(e){}
+    }
+    if(dist){
+      let opt=[...city.options].find(o=>o.text.toLowerCase().includes(dist.toLowerCase()));
+      if(!opt){opt=new Option(dist,dist);city.add(opt)}
+      city.value=opt.value;s.textContent='Готово';
+    }else{s.textContent='По GPS';alert('Не удалось определить округ')}
+  },()=>{s.textContent='По GPS';alert('Разрешите доступ к геолокации')},{enableHighAccuracy:true,timeout:10000});
 }
 async function send(){
   if(!nm.value.trim()||!tel.value.trim()||!ok.checked)return alert('Заполните имя, телефон и согласие');
@@ -94,3 +105,8 @@ async function send(){
 }
 render();
 </script></body></html>
+
+
+
+
+
