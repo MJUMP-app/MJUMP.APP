@@ -109,10 +109,12 @@ const rstF=()=>{f.reset();rg.value='Пермский край';selF=[];rndF();cs
 fi.onchange=()=>addF(fi.files);fl.ondragover=e=>{e.preventDefault();fl.classList.add('dg')};fl.ondragleave=()=>fl.classList.remove('dg');fl.ondrop=e=>{e.preventDefault();fl.classList.remove('dg');if(e.dataTransfer.files.length)addF(e.dataTransfer.files)};
 const zipImg=f=>new Promise(res=>{if(!f.type.startsWith('image/'))return res(f);const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);let w=img.width,h=img.height,m=1600;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.82)};img.onerror=()=>res(f);img.src=u});
 const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:r.result});r.onerror=rej;r.readAsDataURL(f)});
-f.onsubmit=async e=>{e.preventDefault();bt.disabled=1;bt.textContent='Отправка...';try{const fs=await Promise.all(selF.map(zipImg)),files=await Promise.all(fs.map(toB64));const tema=tp.value==='Своя идея'?'Своя идея: '+ct.value.trim():tp.value;await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:tema,r:rg.value,rn:rn.value,a:ad.value,d:ds.value,c:cn.value,fbStatus:needFb?'Получить':'Не получать',fbWay:needFb?fbWay:'—',fbContact:needFb?fbVal.value.trim():'—',files})});f.style.display='none';ok.style.display='block'}catch(err){alert('Ошибка: '+(err.message||err))}finally{bt.disabled=0;bt.textContent='Предложить идею'}};
+f.onsubmit=async e=>{e.preventDefault();bt.disabled=1;bt.textContent='Отправка...';try{const fs=await Promise.all(selF.map(zipImg)),files=await Promise.all(fs.map(toB64));const tema=tp.value==='Своя идея'?'Своя идея: '+ct.value.trim():tp.value;await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:tema,r:rg.value,rn:rn.value,a:ad.value,d:ds.value,c:cn.value,fbStatus:needFb?'Получить':'Не получать',fbWay:needFb?fbWay:'—',fbContact:needFb?fbVal.value.trim():'—',fzConsent:fz.checked?'Да (152-ФЗ)':'Нет',files})});f.style.display='none';ok.style.display='block'}catch(err){alert('Ошибка: '+(err.message||err))}finally{bt.disabled=0;bt.textContent='Предложить идею'}};
 </script>
 </body>
 </html>
+
+
 
 
 
