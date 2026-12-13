@@ -3,19 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>НОВАТОР — Платформа инициатив | Пермский край</title>
+<title>НОВАТОР — Новогодняя платформа инициатив | Пермский край</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
   --bg:url('https://yandex.net');
+  /* Сюда вставляй ссылку на фон правой части (где надпись НОВАТОР): url('https://...') */
+  --hero-banner:url('https://avatars.mds.yandex.net/get-altay/22243000/2a000001a2708d93c9efba59cc0740317eaa/M');
   --teal:#00E5C7;
   --teal-d:#00B8A0;
-  --glass:linear-gradient(155deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 100%);
-  --glass-deep:linear-gradient(160deg,rgba(18,26,38,.74) 0%,rgba(9,14,22,.84) 100%);
-  --border:rgba(255,255,255,.14);
-  --border-hi:rgba(255,255,255,.32);
+  --ice:#A5FFF6;
+  --glass:linear-gradient(155deg,rgba(255,255,255,.11) 0%,rgba(0,229,199,.04) 100%);
+  --glass-deep:linear-gradient(160deg,rgba(16,28,42,.76) 0%,rgba(8,15,24,.86) 100%);
+  --border:rgba(165,255,246,.2);
+  --border-hi:rgba(255,255,255,.42);
   --txt:#F8FAFC;
   --mut:#94A3B8;
 }
@@ -33,17 +36,43 @@ html,body{
   overflow-x:hidden;
 }
 body{
+  position:relative;
   background:
-    radial-gradient(circle at 12% 10%, rgba(0,229,199,.22), transparent 40%),
-    radial-gradient(circle at 88% 85%, rgba(0,184,160,.16), transparent 45%),
-    linear-gradient(165deg,rgba(6,10,16,.88),rgba(8,13,20,.94)),
+    radial-gradient(circle at 14% 8%, rgba(0,229,199,.28), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(165,255,246,.16), transparent 38%),
+    radial-gradient(circle at 82% 88%, rgba(0,184,160,.2), transparent 45%),
+    linear-gradient(165deg,rgba(5,12,20,.88),rgba(8,16,26,.94)),
     var(--bg) center/cover no-repeat fixed;
   color:var(--txt);
   min-height:100vh;
   padding:12px 12px calc(88px + env(safe-area-inset-bottom));
   transition:background .3s,color .3s;
 }
+/* ПАДАЮЩИЙ СНЕГ НА ФОНЕ */
+.snow-wrap{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.snow-wrap span{
+  position:absolute;
+  top:-10px;
+  background:radial-gradient(circle, #fff 20%, rgba(165,255,246,.4) 80%, transparent 100%);
+  border-radius:50%;
+  opacity:.75;
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+  0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}
+  15%{opacity:.8}
+  85%{opacity:.7}
+  100%{transform:translateY(105vh) translateX(24px) rotate(360deg);opacity:0}
+}
 .app-shell{
+  position:relative;
+  z-index:1;
   width:100%;
   max-width:1100px;
   margin:0 auto;
@@ -51,9 +80,8 @@ body{
   flex-direction:column;
   gap:12px;
 }
-
-/* ВЕРХНЯЯ ПАНЕЛЬ BENTO */
 .top-pill{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -65,14 +93,27 @@ body{
   -webkit-backdrop-filter:blur(26px) saturate(180%);
   border:1px solid var(--border);
   border-top-color:var(--border-hi);
-  box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);
+  box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 22px rgba(0,229,199,.15),inset 0 1px 0 rgba(255,255,255,.32);
+  overflow:hidden;
 }
+/* Неоновая бирюзово-ледяная гирлянда сверху шапки */
+.top-pill::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:repeating-linear-gradient(90deg, #00E5C7 0 12px, transparent 12px 22px, #A5FFF6 22px 34px, transparent 34px 44px);
+  opacity:.85;
+  animation:garland 3s linear infinite;
+}
+@keyframes garland{0%{background-position:0 0}100%{background-position:44px 0}}
+
 .nl-mini{
-  width:98px;
+  width:106px;
   height:auto;
   display:block;
   flex-shrink:0;
-  filter:drop-shadow(0 4px 10px rgba(0,229,199,.32));
+  filter:drop-shadow(0 4px 12px rgba(0,229,199,.38));
 }
 .desk-tabs{
   display:none;
@@ -86,7 +127,7 @@ body{
   padding:7px 11px;
   border-radius:12px;
   border:1px solid var(--border);
-  background:rgba(255,255,255,.06);
+  background:rgba(255,255,255,.07);
   color:#E2E8F0;
   font-size:12px;
   font-weight:700;
@@ -97,44 +138,54 @@ body{
 .th-toggle:hover{border-color:var(--teal);color:var(--teal)}
 .th-toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
 
-/* ГЛАВНЫЙ BENTO-МОДУЛЬ (РОБОТ СЛЕВА + НОВАТОР СПРАВА) */
+/* HERO-БЛОК (ПРОЗРАЧНЫЙ ЛОГОТИП СЛЕВА + СМЕННЫЙ ФОН СПРАВА) */
 .hero-bento{
+  position:relative;
   display:grid;
-  grid-template-columns:84px 1fr;
-  gap:14px;
-  align-items:center;
-  padding:16px;
+  grid-template-columns:125px 1fr;
+  align-items:stretch;
+  padding:0;
+  overflow:hidden;
   border-radius:24px;
-  background:
-    radial-gradient(circle at 15% 50%, rgba(0,229,199,.24), transparent 60%),
-    var(--glass-deep);
+  background:var(--glass-deep);
   backdrop-filter:blur(28px) saturate(180%);
   -webkit-backdrop-filter:blur(28px) saturate(180%);
   border:1px solid var(--border);
   border-top-color:var(--border-hi);
-  box-shadow:0 20px 44px -10px rgba(0,0,0,.7),0 0 32px -10px rgba(0,229,199,.25),inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow:0 20px 44px -10px rgba(0,0,0,.7),0 0 36px -8px rgba(0,229,199,.28),inset 0 1px 0 rgba(255,255,255,.32);
 }
-.bot-card{
-  width:84px;
-  height:84px;
-  border-radius:20px;
-  padding:4px;
-  background:linear-gradient(145deg,rgba(0,229,199,.35),rgba(255,255,255,.05));
-  border:1px solid rgba(0,229,199,.5);
-  box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 18px rgba(0,229,199,.28);
-  flex-shrink:0;
+.bot-banner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  background:transparent;
+  display:flex;
 }
-.bot-card img{
+.bot-banner img{
   width:100%;
   height:100%;
   object-fit:cover;
-  border-radius:16px;
+  object-position:center bottom;
   display:block;
 }
+
 .hero-info{
+  position:relative;
+  z-index:1;
+  padding:16px 14px;
   display:flex;
   flex-direction:column;
+  justify-content:center;
   gap:4px;
+  background-image:
+    linear-gradient(135deg, rgba(10,20,32,.72), rgba(7,15,24,.82)),
+    var(--hero-banner);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
 .hero-tag{
   display:inline-flex;
@@ -142,7 +193,7 @@ body{
   gap:6px;
   font-size:11px;
   font-weight:700;
-  color:var(--teal);
+  color:var(--ice);
   letter-spacing:.2px;
 }
 .pulse-dot{
@@ -150,7 +201,7 @@ body{
   height:7px;
   border-radius:50%;
   background:var(--teal);
-  box-shadow:0 0 8px var(--teal);
+  box-shadow:0 0 10px var(--teal), 0 0 16px #fff;
   flex-shrink:0;
   animation:blink 2s infinite;
 }
@@ -158,24 +209,23 @@ body{
 
 .hero-wordmark{
   font-family:'Montserrat',sans-serif;
-  font-size:clamp(28px,8.5vw,62px);
+  font-size:clamp(26px,8vw,62px);
   font-weight:900;
   line-height:.95;
   letter-spacing:.03em;
   text-transform:uppercase;
-  background:linear-gradient(135deg,#6EFFF2 0%,#00E5C7 55%,#00A892 100%);
+  background:linear-gradient(135deg,#FFFFFF 0%,#8CFFF5 38%,#00E5C7 75%,#00A892 100%);
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 6px 18px rgba(0,229,199,.25));
+  filter:drop-shadow(0 6px 20px rgba(0,229,199,.32));
 }
 .hero-caption{
   font-size:12px;
   line-height:1.35;
-  color:#CBD5E1;
+  color:#E2E8F0;
   font-weight:500;
 }
 
-/* BENTO-СЕТКА ПЛАТФОРМЫ */
 .bento-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -183,17 +233,16 @@ body{
   align-items:start;
 }
 .bento-card{
+  position:relative;
   background:var(--glass-deep);
   backdrop-filter:blur(26px) saturate(180%);
   -webkit-backdrop-filter:blur(26px) saturate(180%);
   border-radius:24px;
   border:1px solid var(--border);
   border-top-color:var(--border-hi);
-  box-shadow:0 18px 40px -10px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.65),0 0 24px -10px rgba(0,229,199,.18),inset 0 1px 0 rgba(255,255,255,.28);
   padding:16px 14px;
 }
-
-/* КАТЕГОРИИ (2 КОЛОНКИ НА МОБИЛКЕ, 3 НА ПК) */
 .sec-lbl{
   font-size:13px;
   font-weight:800;
@@ -230,23 +279,24 @@ body{
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.cat svg{width:28px;height:26px;flex-shrink:0;transition:.18s}
-.cat:hover{border-color:rgba(0,229,199,.5);background:rgba(0,229,199,.1)}
+.cat svg{width:30px;height:28px;flex-shrink:0;transition:.18s}
+.cat:hover{border-color:rgba(165,255,246,.6);background:rgba(0,229,199,.12)}
 .cat.on{
-  background:linear-gradient(135deg,rgba(0,245,212,.22),rgba(0,184,160,.12));
+  background:linear-gradient(135deg,rgba(165,255,246,.24),rgba(0,229,199,.16));
   border-color:var(--teal);
   color:#fff;
-  box-shadow:0 6px 16px rgba(0,229,199,.22),inset 0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(0,229,199,.28),inset 0 1px 0 rgba(255,255,255,.4);
 }
+
 .cust{display:none;margin:-4px 0 12px;animation:fd .2s ease}.cust.on{display:block}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .fg{margin-bottom:12px}
 .row-split{display:grid;grid-template-columns:1fr;gap:12px}
 label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#E2E8F0;margin-bottom:5px}
 .n{
-  background:rgba(0,229,199,.18);
-  border:1px solid rgba(0,229,199,.5);
-  color:var(--teal);
+  background:rgba(0,229,199,.2);
+  border:1px solid rgba(165,255,246,.55);
+  color:var(--ice);
   font-size:11px;
   font-weight:900;
   width:19px;
@@ -262,7 +312,7 @@ input,textarea{
   padding:10px 12px;
   border-radius:12px;
   border:1px solid var(--border);
-  background:rgba(6,10,16,.6);
+  background:rgba(6,12,20,.62);
   color:#fff;
   font-size:14px;
   outline:0;
@@ -270,9 +320,8 @@ input,textarea{
   box-shadow:inset 0 2px 4px rgba(0,0,0,.25);
 }
 input::placeholder,textarea::placeholder{color:#64748B}
-input:focus,textarea:focus{border-color:var(--teal);background:rgba(10,16,24,.85);box-shadow:0 0 0 3px rgba(0,229,199,.16)}
+input:focus,textarea:focus{border-color:var(--teal);background:rgba(10,18,28,.86);box-shadow:0 0 0 3px rgba(0,229,199,.18)}
 textarea{resize:vertical;min-height:72px}
-
 .fb-box{
   padding:12px;
   border-radius:16px;
@@ -288,19 +337,19 @@ textarea{resize:vertical;min-height:72px}
   padding:8px 9px;
   border-radius:10px;
   border:1px solid var(--border);
-  background:rgba(6,10,16,.55);
+  background:rgba(6,12,20,.58);
   color:#CBD5E1;
   font-size:12px;
   font-weight:700;
   cursor:pointer;
   transition:.15s;
 }
-.fb-opt.on{border-color:var(--teal);background:rgba(0,229,199,.18);color:#fff}
+.fb-opt.on{border-color:var(--teal);background:rgba(0,229,199,.2);color:#fff}
 .chk-b{
   width:16px;
   height:16px;
   border-radius:5px;
-  border:1.5px solid rgba(255,255,255,.35);
+  border:1.5px solid rgba(165,255,246,.45);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -315,7 +364,7 @@ textarea{resize:vertical;min-height:72px}
   padding:7px 6px;
   border-radius:9px;
   border:1px solid var(--border);
-  background:rgba(6,10,16,.55);
+  background:rgba(6,12,20,.58);
   color:#94A3B8;
   font-size:12px;
   font-weight:700;
@@ -323,16 +372,17 @@ textarea{resize:vertical;min-height:72px}
   text-align:center;
   transition:.15s;
 }
-.way.on{border-color:var(--teal);background:rgba(0,229,199,.2);color:var(--teal)}
+.way.on{border-color:var(--teal);background:rgba(0,229,199,.22);color:var(--ice)}
+
 .fz-lbl{display:flex;align-items:flex-start;gap:9px;margin:4px 0 14px;cursor:pointer;font-size:11.5px;color:#94A3B8;line-height:1.35;user-select:none}
 .fz-lbl input{width:17px;height:17px;margin-top:1px;accent-color:var(--teal);flex-shrink:0;cursor:pointer;box-shadow:none}
 .geo{
   margin-top:6px;
   padding:6px 10px;
   border-radius:9px;
-  background:rgba(0,229,199,.12);
-  border:1px solid rgba(0,229,199,.34);
-  color:var(--teal);
+  background:rgba(0,229,199,.14);
+  border:1px solid rgba(165,255,246,.38);
+  color:var(--ice);
   font-size:12px;
   font-weight:700;
   cursor:pointer;
@@ -341,11 +391,11 @@ textarea{resize:vertical;min-height:72px}
   gap:5px;
 }
 .fl{
-  border:1.5px dashed rgba(0,229,199,.45);
-  background:rgba(0,229,199,.07);
+  border:1.5px dashed rgba(165,255,246,.5);
+  background:rgba(0,229,199,.08);
   border-radius:13px;
   padding:12px;
-  color:var(--teal);
+  color:var(--ice);
   font-size:13px;
   font-weight:700;
   cursor:pointer;
@@ -357,9 +407,9 @@ textarea{resize:vertical;min-height:72px}
 }
 .fl.hd{display:none}
 .fls{display:flex;flex-direction:column;gap:6px;margin-top:7px}.fls:empty{display:none}
-.fi-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(6,10,16,.65);border:1px solid var(--border);font-size:12px;color:#E2E8F0}
+.fi-it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(6,12,20,.65);border:1px solid var(--border);font-size:12px;color:#E2E8F0}
 .fi-l{display:flex;align-items:center;gap:8px;flex:1}
-.fi-th{width:30px;height:30px;border-radius:6px;object-fit:cover;background:#0d141d;flex-shrink:0;border:1px solid rgba(0,229,199,.3);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:10px;font-weight:900}
+.fi-th{width:30px;height:30px;border-radius:6px;object-fit:cover;background:#0d141d;flex-shrink:0;border:1px solid rgba(165,255,246,.35);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:10px;font-weight:900}
 .fi-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .fi-rm{width:26px;height:26px;border-radius:7px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.15);color:#FCA5A5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 
@@ -368,7 +418,7 @@ textarea{resize:vertical;min-height:72px}
   padding:14px;
   border:0;
   border-radius:14px;
-  background:linear-gradient(135deg,#26FFE6,#00C4AA);
+  background:linear-gradient(135deg,#8CFFF5 0%,#00E5C7 50%,#00B8A0 100%);
   color:#03120F;
   font-family:'Montserrat',sans-serif;
   font-size:14.5px;
@@ -376,24 +426,22 @@ textarea{resize:vertical;min-height:72px}
   letter-spacing:.3px;
   text-transform:uppercase;
   cursor:pointer;
-  box-shadow:0 8px 22px rgba(0,229,199,.35),inset 0 1px 1px rgba(255,255,255,.75);
+  box-shadow:0 8px 24px rgba(0,229,199,.4),inset 0 1px 1px rgba(255,255,255,.85);
   transition:.18s;
 }
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,229,199,.48)}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,229,199,.55)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 
 .ok{display:none;text-align:center;padding:28px 10px}
-.ok-i{width:52px;height:52px;border-radius:50%;background:rgba(0,229,199,.15);border:1.5px solid var(--teal);color:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ok-i{width:52px;height:52px;border-radius:50%;background:rgba(0,229,199,.18);border:1.5px solid var(--teal);color:var(--ice);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 0 22px rgba(0,229,199,.35)}
 .ok h2{font-family:'Montserrat',sans-serif;color:#fff;margin-bottom:6px;font-size:20px}
 .ok p{color:#94A3B8;font-size:13.5px;margin-bottom:16px}
 .ic{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.2}
-
-/* BENTO-КАРТОЧКИ ЭТАПОВ И ПЛАВАЮЩИЙ ДОК */
-.alg-h{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.alg-h{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .alg-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .st{padding:11px;border-radius:15px;background:var(--glass);border:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
 .st-top{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#F8FAFC}
-.st-num{width:19px;height:19px;border-radius:6px;background:rgba(0,229,199,.2);color:var(--teal);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st-num{width:19px;height:19px;border-radius:6px;background:rgba(0,229,199,.22);color:var(--ice);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .st p{font-size:11.5px;color:#94A3B8;line-height:1.35}
 
 .dock{
@@ -414,7 +462,7 @@ textarea{resize:vertical;min-height:72px}
   -webkit-backdrop-filter:blur(24px) saturate(180%);
   border:1px solid var(--border);
   border-top-color:var(--border-hi);
-  box-shadow:0 14px 32px rgba(0,0,0,.85),0 0 20px rgba(0,229,199,.16);
+  box-shadow:0 14px 32px rgba(0,0,0,.85),0 0 22px rgba(0,229,199,.2);
 }
 .dk-btn{
   display:flex;
@@ -429,60 +477,56 @@ textarea{resize:vertical;min-height:72px}
   font-weight:800;
   cursor:pointer;
 }
-.dk-btn.on{color:var(--teal);background:rgba(0,229,199,.16);border-color:rgba(0,229,199,.38)}
+.dk-btn.on{color:var(--ice);background:rgba(0,229,199,.18);border-color:rgba(165,255,246,.42)}
 .dk-btn.lk{color:#64748B;cursor:not-allowed}
 .dk-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.1;flex-shrink:0}
-.bdg{background:linear-gradient(135deg,#00E5C7,#009E89);color:#03120F;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:5px;text-transform:uppercase}
-/* СВЕТЛАЯ ТЕМА LIQUID GLASS */
+.bdg{background:linear-gradient(135deg,#8CFFF5,#00C4AA);color:#03120F;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:5px;text-transform:uppercase}
+
 body.lt{
   background:
-    radial-gradient(circle at 12% 10%, rgba(0,210,185,.22), transparent 45%),
-    linear-gradient(165deg,rgba(236,245,251,.86),rgba(222,236,246,.92)),
+    radial-gradient(circle at 14% 8%, rgba(0,229,199,.25), transparent 45%),
+    linear-gradient(165deg,rgba(234,246,252,.88),rgba(218,238,248,.94)),
     var(--bg) center/cover no-repeat fixed;
   color:#0F172A;
 }
 body.lt .top-pill,body.lt .hero-bento,body.lt .bento-card,body.lt .dock{
-  background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(244,250,253,.88));
-  border-color:rgba(255,255,255,.9);
+  background:linear-gradient(155deg,rgba(255,255,255,.8),rgba(242,250,254,.9));
+  border-color:rgba(255,255,255,.95);
   box-shadow:0 18px 40px -12px rgba(15,23,42,.15);
 }
-body.lt .th-toggle{background:rgba(255,255,255,.8);border-color:rgba(15,23,42,.12);color:#1E293B}
+body.lt .hero-info{
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.78), rgba(240,248,252,.86)),
+    var(--hero-banner);
+}
+body.lt .th-toggle{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12);color:#1E293B}
 body.lt .hero-wordmark{background:linear-gradient(135deg,#00B8A0 0%,#008F7C 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 body.lt .hero-caption,body.lt .st p,body.lt .ok p{color:#475569}
 body.lt .hero-tag,body.lt .alg-h,body.lt .dk-btn.on{color:#008F7C}
 body.lt .sec-lbl,body.lt label,body.lt .st-top,body.lt .ok h2{color:#0F172A}
-body.lt .cat{background:rgba(255,255,255,.7);border-color:rgba(15,23,42,.1);color:#334155}
+body.lt .cat{background:rgba(255,255,255,.72);border-color:rgba(15,23,42,.1);color:#334155}
 body.lt .cat.on{background:linear-gradient(135deg,rgba(0,229,199,.28),rgba(0,180,155,.16));border-color:#00A892;color:#03120F}
 body.lt .n{background:rgba(0,180,155,.16);border-color:rgba(0,168,146,.45);color:#008F7C}
-body.lt input,body.lt textarea{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.14);color:#0F172A}
-body.lt .fb-box,body.lt .st{background:rgba(255,255,255,.65);border-color:rgba(15,23,42,.1)}
-body.lt .fb-opt,body.lt .way{background:rgba(255,255,255,.78);border-color:rgba(15,23,42,.12);color:#334155}
+body.lt input,body.lt textarea{background:rgba(255,255,255,.84);border-color:rgba(15,23,42,.14);color:#0F172A}
+body.lt .fb-box,body.lt .st{background:rgba(255,255,255,.68);border-color:rgba(15,23,42,.1)}
+body.lt .fb-opt,body.lt .way{background:rgba(255,255,255,.8);border-color:rgba(15,23,42,.12);color:#334155}
 body.lt .fb-opt.on,body.lt .way.on{background:rgba(0,229,199,.24);border-color:#00A892;color:#03120F}
 body.lt .fz-lbl{color:#475569}
 body.lt .geo{background:rgba(0,180,155,.14);border-color:rgba(0,168,146,.35);color:#008F7C}
-body.lt .fl{background:rgba(255,255,255,.65);border-color:rgba(0,168,146,.5);color:#008F7C}
+body.lt .fl{background:rgba(255,255,255,.68);border-color:rgba(0,168,146,.5);color:#008F7C}
 body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E293B}
 
-/* АДАПТИВ ДЛЯ ПК */
 @media(min-width:840px){
   body{padding:24px 24px 48px}
   .app-shell{gap:18px}
   .top-pill{padding:12px 20px}
-  .nl-mini{width:116px}
+  .nl-mini{width:124px}
   .desk-tabs{display:flex}
   .dock{display:none}
-  .hero-bento{
-    grid-template-columns:160px 1fr;
-    gap:28px;
-    padding:28px 34px;
-  }
-  .bot-card{width:160px;height:160px;border-radius:26px;padding:6px}
-  .bot-card img{border-radius:20px}
+  .hero-bento{grid-template-columns:230px 1fr;min-height:210px}
+  .hero-info{padding:28px 34px}
   .hero-caption{font-size:14.5px;max-width:580px;margin-top:4px}
-  .bento-grid{
-    grid-template-columns:1fr 330px;
-    gap:18px;
-  }
+  .bento-grid{grid-template-columns:1fr 330px;gap:18px}
   .bento-card{padding:24px}
   .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .row-split{grid-template-columns:1fr 1fr}
@@ -492,19 +536,24 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
 </style>
 </head>
 <body>
+<div class="snow-wrap" id="snow" aria-hidden="true"></div>
 <div class="app-shell">
-  <!-- СТЕКЛЯННАЯ ШАПКА ПЛАТФОРМЫ -->
   <header class="top-pill">
-    <svg class="nl-mini" viewBox="0 0 280 124" aria-label="Новые люди">
-      <path d="M14 40L212 8l-5 24 61-7-7 35-58 9 52-5-7 39-212 17 5-32-33 5z" fill="#00E5C7"/>
-      <text x="52" y="34" fill="#05070A" font-weight="900" font-size="14" letter-spacing="4">ПАРТИЯ</text>
-      <text x="48" y="69" fill="#05070A" font-weight="900" font-size="37">НОВЫЕ</text>
-      <text x="46" y="103" fill="#05070A" font-weight="900" font-size="37">ЛЮДИ</text>
+    <svg class="nl-mini" viewBox="0 0 280 132" aria-label="Новые люди">
+      <path d="M14 46L212 14l-5 24 61-7-7 35-58 9 52-5-7 39-212 17 5-32-33 5z" fill="#00E5C7"/>
+      <path d="M14 46L212 14l-1.5 7-196 31z" fill="#E0FFFF" opacity=".9"/>
+      <g fill="#A5FFF6">
+        <circle cx="248" cy="18" r="2.2"/><circle cx="264" cy="28" r="1.6"/>
+        <path d="M236 10v8M232 14h8M233.5 11.5l5 5M238.5 11.5l-5 5" stroke="#A5FFF6" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <text x="52" y="40" fill="#05070A" font-weight="900" font-size="14" letter-spacing="4">ПАРТИЯ</text>
+      <text x="48" y="75" fill="#05070A" font-weight="900" font-size="37">НОВЫЕ</text>
+      <text x="46" y="109" fill="#05070A" font-weight="900" font-size="37">ЛЮДИ</text>
     </svg>
 
     <div class="desk-tabs">
       <button type="button" class="dk-btn on">
-        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
         <span>Предложить идею</span>
       </button>
       <button type="button" class="dk-btn lk" disabled>
@@ -520,50 +569,49 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
     </button>
   </header>
 
-  <!-- ГЛАВНЫЙ BENTO-МОДУЛЬ (РОБОТ СЛЕВА + НОВАТОР СПРАВА) -->
   <section class="hero-bento">
-    <div class="bot-card">
+    <div class="bot-banner">
       <img id="lg" src="https://avatars.mds.yandex.net/get-altay/22015404/2a000001a270627ca804900fc1ff7583d570/M" alt="Новатор">
     </div>
     <div class="hero-info">
-      <div class="hero-tag"><span class="pulse-dot"></span>Пермский край • Банк идей 24/7</div>
+      <div class="hero-tag"><span class="pulse-dot"></span>Пермский край • Новогодний банк идей 24/7</div>
       <h1 class="hero-wordmark">НОВАТОР</h1>
-      <p class="hero-caption">Платформа гражданских инициатив. Предлагайте проекты по развитию города и края — мы поможем воплотить их в жизнь.</p>
+      <p class="hero-caption">Платформа гражданских инициатив. Загадайте проект по развитию города и края к Новогоднему сезону — мы поможем воплотить его в жизнь.</p>
     </div>
   </section>
-  <!-- РАБОЧАЯ BENTO-СЕТКА -->
   <main class="bento-grid">
     <section class="bento-card">
       <form id="f" autocomplete="off">
         <div class="sec-lbl"><span class="n">1</span>Выберите направление или впишите своё</div>
         <div class="cats" id="cats">
           <button type="button" class="cat on" onclick="setC('Благоустройство',this)">
-            <svg viewBox="0 0 160 150"><defs><radialGradient id="b1" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FB923C"/><stop offset="55%" stop-color="#EA580C"/><stop offset="100%" stop-color="#9A3412"/></radialGradient><linearGradient id="b2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60A5FA"/><stop offset="50%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="b3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF"/><stop offset="60%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient><radialGradient id="b4" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#FBBF24"/><stop offset="60%" stop-color="#D97706"/><stop offset="100%" stop-color="#78350F"/></radialGradient><filter id="b5" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="124" rx="44" ry="8" fill="#0F172A" opacity="0.22" filter="url(#b5)"/><ellipse cx="80" cy="100" rx="42" ry="18" fill="url(#b1)"/><ellipse cx="80" cy="100" rx="31" ry="12" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.65"/><line x1="80" y1="88" x2="80" y2="112" stroke="#FFF" stroke-width="1.5" opacity="0.65"/><path d="M46,96 L46,56 L67,56 L67,94" fill="none" stroke="url(#b2)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M67,67 L82,67 L82,92" fill="none" stroke="url(#b2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M108,96 L108,44 L98,44" fill="none" stroke="url(#b2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="85" y="32" width="23" height="16" rx="2.5" fill="url(#b3)" stroke="#3B82F6" stroke-width="1.5"/><rect x="92" y="38" width="8" height="6" fill="none" stroke="#EF4444" stroke-width="1.2"/><ellipse cx="91" cy="48" rx="5.5" ry="2" fill="none" stroke="#EF4444" stroke-width="2"/><path d="M87,49 L88.5,55 L93.5,55 L95,49" fill="none" stroke="#FFF" stroke-width="1.2" opacity="0.85"/><circle cx="72" cy="38" r="6.5" fill="url(#b4)"/><path d="M67,36 Q72,39 77,35" fill="none" stroke="#78350F" stroke-width="1" opacity="0.7"/><circle cx="70" cy="36" r="1.8" fill="#FFF" opacity="0.55"/></svg>
+            <svg viewBox="0 0 160 150"><defs><radialGradient id="b1" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#A5FFF6"/><stop offset="55%" stop-color="#00E5C7"/><stop offset="100%" stop-color="#007A6A"/></radialGradient><linearGradient id="b2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#60A5FA"/><stop offset="50%" stop-color="#00E5C7"/><stop offset="100%" stop-color="#0284C7"/></linearGradient><radialGradient id="b4" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="60%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></radialGradient></defs><ellipse cx="80" cy="124" rx="44" ry="8" fill="#0F172A" opacity="0.25"/><ellipse cx="80" cy="100" rx="42" ry="18" fill="url(#b1)"/><ellipse cx="80" cy="100" rx="31" ry="12" fill="none" stroke="#FFF" stroke-width="1.6" opacity="0.85"/><path d="M46,96 L46,56 L67,56 L67,94" fill="none" stroke="url(#b2)" stroke-width="4.5" stroke-linecap="round"/><path d="M67,67 L82,67 L82,92" fill="none" stroke="url(#b2)" stroke-width="4" stroke-linecap="round"/><path d="M44,55 Q56,51 69,55" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/><path d="M108,96 L108,44 L96,44" fill="none" stroke="url(#b2)" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="36" r="7" fill="url(#b4)"/><path d="M66,34 L72,22 L78,34 Z" fill="#00E5C7"/><circle cx="72" cy="21" r="2.5" fill="#FFF"/><circle cx="94" cy="48" r="3" fill="#FEF08A"/><circle cx="102" cy="48" r="3" fill="#00E5C7"/></svg>
             <span>Благоустройство</span>
           </button>
           <button type="button" class="cat" onclick="setC('Транспорт',this)">
-            <svg viewBox="0 0 260 150"><defs><linearGradient id="t1" x1="0%" y1="0%" x2="100%" y2="25%"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient><linearGradient id="t2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563EB"/><stop offset="60%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient><linearGradient id="t3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="50%" stop-color="#1E293B"/><stop offset="100%" stop-color="#090D16"/></linearGradient><linearGradient id="t4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.25"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient><filter id="t5" x="-15%" y="-20%" width="130%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><polygon points="36,88 180,118 228,104 82,78" fill="#0F172A" opacity="0.22" filter="url(#t5)"/><path d="M42,27 Q45,23 50,22 L88,18 L214,34 Q221,35 223,41 L180,46 Q176,45 174,43 L42,27 Z" fill="url(#t2)"/><polygon points="75,22 112,26 102,29 65,25" fill="#1E3A8A" opacity="0.5"/><polygon points="135,28 175,33 166,36 126,31" fill="#1E3A8A" opacity="0.5"/><path d="M40,32 L42,27 L176,43 L223,41 L224,47 L176,51 L40,34 Z" fill="#3B82F6"/><path d="M40,34 L176,51 L176,92 L152,88 C145,76 122,74 115,82 L85,77 C78,66 56,64 49,71 L40,69 Z" fill="url(#t3)"/><path d="M48,36 L166,51 L158,69 L43,51 Z" fill="url(#t4)"/><path d="M176,43 L223,41 C225,44 226,49 226,55 L224,95 C223,102 217,105 207,107 L184,112 L176,92 Z" fill="#0B0F19"/><path d="M184,49 L222,46 L221,76 L184,80 Z" fill="#334155"/><path d="M186,51 L213,48 L199,78 L186,79 Z" fill="#94A3B8" opacity="0.35"/><path d="M175,43 L184,43 L184,112 L175,110 Z" fill="#2563EB"/><path d="M184,104 L222,96 L221,102 L184,112 Z" fill="#1D4ED8"/><ellipse cx="189" cy="93" rx="2.5" ry="4" fill="#FEF08A"/><ellipse cx="219" cy="87" rx="2" ry="3.5" fill="#FEF08A"/><path d="M183,48 Q197,45 199,53 L199,64" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/><rect x="196" y="53" width="5" height="12" rx="2" fill="#0F172A"/><path d="M40,69 L48,70 C55,61 78,63 85,75 L114,80 C122,71 146,74 153,86 L176,90 L176,110 L42,84 C39,82 39,75 40,69 Z" fill="url(#t1)"/><polygon points="91,41 111,43.5 111,96 91,92" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/><line x1="101" y1="42.2" x2="101" y2="94" stroke="#334155" stroke-width="0.8"/><polygon points="154,48.5 172,50.8 172,109 154,105" fill="#090D16" stroke="#1E293B" stroke-width="0.8"/><line x1="163" y1="49.6" x2="163" y2="107" stroke="#334155" stroke-width="0.8"/><g transform="translate(66,78) rotate(-8)"><ellipse cx="0" cy="-1" rx="12" ry="14" fill="#090D16"/><ellipse cx="0" cy="0" rx="10.5" ry="12.5" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/><ellipse cx="0.5" cy="0" rx="5.5" ry="7" fill="#CBD5E1"/><ellipse cx="1" cy="0" rx="2.5" ry="3.5" fill="#475569"/></g><g transform="translate(133,91) rotate(-8)"><ellipse cx="0" cy="-1" rx="12.5" ry="14.5" fill="#090D16"/><ellipse cx="0" cy="0" rx="11" ry="13" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/><ellipse cx="0.5" cy="0" rx="5.8" ry="7.2" fill="#CBD5E1"/><ellipse cx="1" cy="0" rx="2.6" ry="3.6" fill="#475569"/></g></svg>
+            <svg viewBox="0 0 260 150"><defs><linearGradient id="t1" x1="0%" y1="0%" x2="100%" y2="25%"><stop offset="0%" stop-color="#008F7C"/><stop offset="55%" stop-color="#00E5C7"/><stop offset="100%" stop-color="#6EFFF2"/></linearGradient><linearGradient id="t2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="60%" stop-color="#A5FFF6"/><stop offset="100%" stop-color="#00E5C7"/></linearGradient><linearGradient id="t3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs><polygon points="36,88 180,118 228,104 82,78" fill="#0F172A" opacity="0.25"/><path d="M42,27 Q45,23 50,22 L88,18 L214,34 Q221,35 223,41 L180,46 L42,27 Z" fill="url(#t2)"/><path d="M40,34 L176,51 L176,92 L152,88 C145,76 122,74 115,82 L85,77 C78,66 56,64 49,71 L40,69 Z" fill="url(#t3)"/><path d="M176,43 L223,41 C225,44 226,49 226,55 L224,95 C223,102 217,105 207,107 L184,112 L176,92 Z" fill="#0B0F19"/><path d="M184,49 L222,46 L221,76 L184,80 Z" fill="#334155"/><ellipse cx="189" cy="93" rx="3" ry="4.5" fill="#FEF08A"/><ellipse cx="219" cy="87" rx="2.5" ry="4" fill="#FEF08A"/><path d="M40,69 L48,70 C55,61 78,63 85,75 L114,80 C122,71 146,74 153,86 L176,90 L176,110 L42,84 C39,82 39,75 40,69 Z" fill="url(#t1)"/><circle cx="62" cy="31" r="3" fill="#FEF08A"/><circle cx="95" cy="35" r="3" fill="#00E5C7"/><circle cx="128" cy="39" r="3" fill="#FFF"/><circle cx="160" cy="43" r="3" fill="#FEF08A"/><g transform="translate(66,78) rotate(-8)"><ellipse cx="0" cy="0" rx="11" ry="13" fill="#0F172A"/><ellipse cx="0.5" cy="0" rx="5.5" ry="7" fill="#E0FFFF"/></g><g transform="translate(133,91) rotate(-8)"><ellipse cx="0" cy="0" rx="11.5" ry="13.5" fill="#0F172A"/><ellipse cx="0.5" cy="0" rx="5.8" ry="7.2" fill="#E0FFFF"/></g></svg>
             <span>Транспорт</span>
           </button>
           <button type="button" class="cat" onclick="setC('Экология',this)">
-            <svg viewBox="0 0 160 150"><defs><linearGradient id="e1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4ADE80"/><stop offset="55%" stop-color="#16A34A"/><stop offset="100%" stop-color="#14532D"/></linearGradient><linearGradient id="e2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#86EFAC"/><stop offset="50%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient><linearGradient id="e3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient><radialGradient id="e4" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></radialGradient><linearGradient id="e5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34D399"/><stop offset="50%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/></linearGradient><filter id="e6" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="126" rx="44" ry="8" fill="#0F172A" opacity="0.2" filter="url(#e6)"/><path d="M32,84 C24,62 46,36 80,34 C114,32 136,54 128,76" fill="none" stroke="url(#e5)" stroke-width="6" stroke-linecap="round" opacity="0.35"/><ellipse cx="80" cy="100" rx="34" ry="18" fill="url(#e4)"/><ellipse cx="72" cy="93" rx="16" ry="6" fill="rgba(255,255,255,0.3)" transform="rotate(-12 72 93)"/><path d="M80,102 Q80,76 80,58" fill="none" stroke="#15803D" stroke-width="5" stroke-linecap="round"/><path d="M80,78 C52,78 36,56 40,34 C64,34 80,52 80,78 Z" fill="url(#e1)"/><path d="M78,76 Q60,58 45,40" fill="none" stroke="#86EFAC" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><path d="M43,37 C60,37 73,49 77,68 C65,54 54,44 43,37 Z" fill="url(#e3)"/><path d="M80,66 C80,44 96,26 122,26 C126,48 108,66 80,66 Z" fill="url(#e2)"/><path d="M82,64 Q99,47 116,32" fill="none" stroke="#DCFCE7" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><path d="M119,29 C102,29 88,41 83,59 C95,46 107,36 119,29 Z" fill="url(#e3)"/><path d="M32,84 C40,106 120,106 128,76" fill="none" stroke="url(#e5)" stroke-width="6.5" stroke-linecap="round"/><path d="M42,92 C62,102 98,102 118,90" fill="none" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/></svg>
+            <svg viewBox="0 0 160 150"><defs><linearGradient id="e1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EFFF2"/><stop offset="55%" stop-color="#00B8A0"/><stop offset="100%" stop-color="#065F46"/></linearGradient><radialGradient id="e4" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1E3A8A"/></radialGradient></defs><ellipse cx="80" cy="126" rx="44" ry="8" fill="#0F172A" opacity="0.25"/><ellipse cx="80" cy="104" rx="36" ry="16" fill="url(#e4)"/><rect x="75" y="88" width="10" height="14" rx="2" fill="#78350F"/><polygon points="80,52 44,90 116,90" fill="url(#e1)"/><polygon points="80,34 50,68 110,68" fill="url(#e1)"/><polygon points="80,18 58,46 102,46" fill="url(#e1)"/><polygon points="80,7 83,14 91,14 85,19 87,26 80,21 73,26 75,19 69,14 77,14" fill="#FEF08A"/><circle cx="68" cy="56" r="3" fill="#FEF08A"/><circle cx="92" cy="60" r="3" fill="#FFF"/><circle cx="62" cy="80" r="3.5" fill="#00E5C7"/><circle cx="96" cy="78" r="3.5" fill="#FEF08A"/></svg>
             <span>Экология</span>
           </button>
           <button type="button" class="cat" onclick="setC('Соцсфера',this)">
-            <svg viewBox="0 0 160 150"><defs><radialGradient id="s1" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E3A8A"/></radialGradient><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#172554"/></linearGradient><linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="60%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0369A1"/></linearGradient><linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FB7185"/><stop offset="50%" stop-color="#E11D48"/><stop offset="100%" stop-color="#9F1239"/></linearGradient><linearGradient id="s5" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient><filter id="s6" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="126" rx="45" ry="8" fill="#0F172A" opacity="0.22" filter="url(#s6)"/><ellipse cx="80" cy="105" rx="38" ry="17" fill="url(#s1)"/><ellipse cx="70" cy="99" rx="18" ry="6" fill="rgba(255,255,255,0.28)" transform="rotate(-10 70 99)"/><path d="M76,102 C76,84 86,76 98,76 C110,76 118,84 118,100 C112,105 90,106 76,102 Z" fill="url(#s3)"/><path d="M82,92 C84,81 91,78 98,78 C103,78 107,80 109,84 C100,82 89,84 82,92 Z" fill="url(#s5)"/><circle cx="97" cy="61" r="10.5" fill="url(#s3)"/><ellipse cx="94" cy="57" rx="4.5" ry="3" fill="rgba(255,255,255,0.45)" transform="rotate(-25 94 57)"/><path d="M42,105 C42,84 53,74 68,74 C83,74 93,84 93,105 C82,110 53,110 42,105 Z" fill="url(#s2)"/><path d="M47,94 C50,81 58,76 68,76 C75,76 80,79 83,84 C72,81 58,84 47,94 Z" fill="url(#s5)"/><circle cx="67" cy="57" r="12" fill="url(#s2)"/><ellipse cx="63" cy="52" rx="5" ry="3.5" fill="rgba(255,255,255,0.45)" transform="rotate(-25 63 52)"/><g transform="translate(82,26)"><path d="M0,24 C-2,22 -16,13 -16,4 C-16,-2 -11,-6 -6,-6 C-2.5,-6 0,-3.5 0,-1 C0,-3.5 2.5,-6 6,-6 C11,-6 16,-2 16,4 C16,13 2,22 0,24 Z" fill="url(#s4)"/><ellipse cx="-7" cy="1" rx="4.5" ry="2.5" fill="rgba(255,255,255,0.55)" transform="rotate(-30 -7 1)"/></g></svg>
+            <svg viewBox="0 0 160 150"><defs><radialGradient id="s1" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#A5FFF6"/><stop offset="55%" stop-color="#00B8A0"/><stop offset="100%" stop-color="#065F46"/></radialGradient><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient><linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EFFF2"/><stop offset="100%" stop-color="#008F7C"/></linearGradient></defs><ellipse cx="80" cy="126" rx="45" ry="8" fill="#0F172A" opacity="0.25"/><ellipse cx="80" cy="105" rx="38" ry="17" fill="url(#s1)"/><path d="M76,102 C76,84 86,76 98,76 C110,76 118,84 118,100 C112,105 90,106 76,102 Z" fill="url(#s3)"/><circle cx="97" cy="61" r="10.5" fill="url(#s3)"/><path d="M88,53 L97,36 L106,53 Z" fill="#00E5C7"/><circle cx="97" cy="35" r="3" fill="#FFF"/><path d="M42,105 C42,84 53,74 68,74 C83,74 93,84 93,105 C82,110 53,110 42,105 Z" fill="url(#s2)"/><circle cx="67" cy="57" r="12" fill="url(#s2)"/><path d="M56,48 L67,29 L78,48 Z" fill="#00E5C7"/><circle cx="67" cy="28" r="3.5" fill="#FFF"/><path d="M82,22 C80,20 68,13 68,6 C68,1 72,-2 76,-2 C79,-2 81,0 82,2 C83,0 85,-2 88,-2 C92,-2 96,1 96,6 C96,13 84,20 82,22 Z" fill="#FEF08A"/></svg>
             <span>Соцсфера</span>
           </button>
           <button type="button" class="cat" onclick="setC('Цифровизация',this)">
-            <svg viewBox="0 0 160 150"><defs><linearGradient id="c1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="50%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient><linearGradient id="c2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="55%" stop-color="#1E293B"/><stop offset="100%" stop-color="#090D16"/></linearGradient><linearGradient id="c3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.4"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient><filter id="c4" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="126" rx="46" ry="8" fill="#0F172A" opacity="0.22" filter="url(#c4)"/><g stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"><line x1="46" y1="95" x2="34" y2="101"/><line x1="60" y1="102" x2="48" y2="108"/><line x1="114" y1="95" x2="126" y2="101"/><line x1="100" y1="102" x2="112" y2="108"/></g><circle cx="33" cy="101.5" r="2.5" fill="#06B6D4"/><circle cx="47" cy="108.5" r="2.5" fill="#06B6D4"/><circle cx="127" cy="101.5" r="2.5" fill="#06B6D4"/><circle cx="113" cy="108.5" r="2.5" fill="#06B6D4"/><polygon points="34,82 80,105 80,115 34,92" fill="#1E40AF"/><polygon points="126,82 80,105 80,115 126,92" fill="#172554"/><polygon points="80,59 126,82 80,105 34,82" fill="url(#c1)"/><polygon points="80,66 112,82 80,98 48,82" fill="url(#c2)"/><polygon points="80,67 104,79 80,91 56,79" fill="url(#c3)"/><polyline points="66,82 75,82 80,77 88,85 95,82" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="82" r="2.5" fill="#7DD3FC"/><g transform="translate(0,-4)"><polygon points="68,42 80,48 80,62 68,56" fill="#0284C7"/><polygon points="92,42 80,48 80,62 92,56" fill="#0369A1"/><polygon points="80,36 92,42 80,48 68,42" fill="#67E8F9"/></g><polygon points="48,54 55,57.5 55,65.5 48,62" fill="#2563EB"/><polygon points="62,54 55,57.5 55,65.5 62,62" fill="#1D4ED8"/><polygon points="55,50.5 62,54 55,57.5 48,54" fill="#93C5FD"/><polygon points="98,50 105,53.5 105,61.5 98,58" fill="#06B6D4"/><polygon points="112,50 105,53.5 105,61.5 112,58" fill="#0891B2"/><polygon points="105,46.5 112,50 105,53.5 98,50" fill="#A5F3FC"/><polygon points="80,18 85,20.5 80,23 75,20.5" fill="#38BDF8"/><polygon points="75,20.5 80,23 80,28 75,25.5" fill="#0284C7"/><polygon points="85,20.5 80,23 80,28 85,25.5" fill="#0369A1"/></svg>
+            <svg viewBox="0 0 160 150"><defs><linearGradient id="c1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6EFFF2"/><stop offset="50%" stop-color="#00E5C7"/><stop offset="100%" stop-color="#008F7C"/></linearGradient><linearGradient id="c2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs><ellipse cx="80" cy="126" rx="46" ry="8" fill="#0F172A" opacity="0.25"/><polygon points="34,82 80,105 80,115 34,92" fill="#008F7C"/><polygon points="126,82 80,105 80,115 126,92" fill="#064E3B"/><polygon points="80,59 126,82 80,105 34,82" fill="url(#c1)"/><polygon points="80,66 112,82 80,98 48,82" fill="url(#c2)"/><g stroke="#A5FFF6" stroke-width="3" stroke-linecap="round"><line x1="80" y1="22" x2="80" y2="68"/><line x1="58" y1="34" x2="102" y2="56"/><line x1="102" y1="34" x2="58" y2="56"/></g><circle cx="80" cy="45" r="6" fill="#00E5C7" stroke="#FFF" stroke-width="2"/><circle cx="80" cy="22" r="3" fill="#FFF"/><circle cx="80" cy="68" r="3" fill="#FFF"/><circle cx="58" cy="34" r="3" fill="#FFF"/><circle cx="102" cy="56" r="3" fill="#FFF"/><circle cx="102" cy="34" r="3" fill="#FFF"/><circle cx="58" cy="56" r="3" fill="#FFF"/></svg>
             <span>Цифровизация</span>
           </button>
           <button type="button" class="cat" onclick="setC('Своя идея',this)">
-            <svg viewBox="0 0 160 150"><defs><linearGradient id="i1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E293B"/><stop offset="50%" stop-color="#0F172A"/><stop offset="100%" stop-color="#090D16"/></linearGradient><radialGradient id="i2" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.75"/><stop offset="55%" stop-color="#F59E0B" stop-opacity="0.25"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient><linearGradient id="i3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="40%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="i4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient><filter id="i5" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="128" rx="36" ry="7.5" fill="#0F172A" opacity="0.22" filter="url(#i5)"/><g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"><line x1="80" y1="12" x2="80" y2="21"/><line x1="36" y1="30" x2="43" y2="36"/><line x1="25" y1="62" x2="34" y2="62"/><line x1="124" y1="30" x2="117" y2="36"/><line x1="135" y1="62" x2="126" y2="62"/></g><path d="M71,114 L89,114 L86,120 C85,122 75,122 74,120 Z" fill="#0F172A"/><rect x="65" y="94" width="30" height="20" rx="5" fill="url(#i3)"/><path d="M65,101 Q80,104 95,101" fill="none" stroke="#1E3A8A" stroke-width="2"/><path d="M65,107 Q80,110 95,107" fill="none" stroke="#1E3A8A" stroke-width="2"/><path d="M67,99 Q80,102 93,99" fill="none" stroke="#93C5FD" stroke-width="1" opacity="0.7"/><path d="M80,27 C57,27 42,43 42,63 C42,76 51,84 61,91 C64,93 65,95 65,97 L95,97 C95,95 96,93 99,91 C109,84 118,76 118,63 C118,43 103,27 80,27 Z" fill="url(#i1)"/><circle cx="80" cy="61" r="32" fill="url(#i2)"/><polyline points="73,96 73,72 68,62" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><polyline points="87,96 87,72 92,62" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><path d="M68,62 Q74,54 80,62 Q86,54 92,62" fill="none" stroke="#FDE047" stroke-width="3.2" stroke-linecap="round"/><path d="M52,58 C52,43 62,34 76,33 C66,38 59,47 58,61 C57,65 52,63 52,58 Z" fill="url(#i4)"/><circle cx="56" cy="70" r="2.2" fill="rgba(255,255,255,0.45)"/></svg>
+            <svg viewBox="0 0 160 150"><defs><linearGradient id="i1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#090D16"/></linearGradient><radialGradient id="i2" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#8CFFF5" stop-opacity="0.8"/><stop offset="100%" stop-color="#00E5C7" stop-opacity="0"/></radialGradient><linearGradient id="i3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#008F7C"/><stop offset="50%" stop-color="#00E5C7"/><stop offset="100%" stop-color="#065F46"/></linearGradient></defs><ellipse cx="80" cy="128" rx="36" ry="7.5" fill="#0F172A" opacity="0.25"/><g stroke="#A5FFF6" stroke-width="3.2" stroke-linecap="round"><line x1="34" y1="32" x2="42" y2="38"/><line x1="24" y1="62" x2="33" y2="62"/><line x1="126" y1="32" x2="118" y2="38"/><line x1="136" y1="62" x2="127" y2="62"/></g><rect x="65" y="94" width="30" height="20" rx="5" fill="url(#i3)"/><path d="M80,27 C57,27 42,43 42,63 C42,76 51,84 61,91 C64,93 65,95 65,97 L95,97 C95,95 96,93 99,91 C109,84 118,76 118,63 C118,43 103,27 80,27 Z" fill="url(#i1)"/><circle cx="80" cy="61" r="32" fill="url(#i2)"/><polygon points="80,45 84,55 95,55 86,61 89,71 80,65 71,71 74,61 65,55 76,55" fill="#FEF08A"/><path d="M62,32 L80,10 L98,32 Z" fill="#00E5C7"/><ellipse cx="80" cy="32" rx="20" ry="4" fill="#FFF"/><circle cx="80" cy="9" r="4" fill="#FFF"/></svg>
             <span>Своя идея</span>
           </button>
         </div>
         <div class="cust" id="cst"><input id="ct" placeholder="Напишите название вашей идеи или темы..."></div>
         <input type="hidden" id="tp" value="Благоустройство">
+
         <div class="row-split">
           <div class="fg">
             <label>Ваш регион</label>
@@ -632,16 +680,16 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
         <button class="btn" id="bt">Предложить идею</button>
       </form>
       <div class="ok" id="ok">
-        <div class="ok-i"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <h2>Идея принята!</h2>
-        <p>Предложение передано в Пермский штаб партии.</p>
-        <button class="btn" onclick="rstF()">Предложить ещё</button>
+        <div class="ok-i"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg></div>
+        <h2>Новогодняя идея принята!</h2>
+        <p>Предложение передано в Пермский штаб партии «Новые люди».</p>
+        <button class="btn" onclick="rstF()">Загадать ещё проект</button>
       </div>
     </section>
 
     <aside class="bento-card">
       <div class="alg-h">
-        <svg class="ic" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
         Как работает платформа
       </div>
       <div class="alg-g">
@@ -665,10 +713,9 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
     </aside>
   </main>
 
-  <!-- МОБИЛЬНЫЙ СТЕКЛЯННЫЙ ДОК -->
   <nav class="dock">
     <button type="button" class="dk-btn on">
-      <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
       <span>Предложить</span>
     </button>
     <button type="button" class="dk-btn lk" disabled>
@@ -681,11 +728,12 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzNb0U-VCxBImVSnH50CcuZvhnGoFx_g6CG4CUVETp0sI0YgEwDNL7eegNSogUPRdzP/exec';
 let selF=[],needFb=true,fbWay='Телефон';
+(()=>{const sw=document.getElementById('snow');if(!sw)return;for(let i=0;i<26;i++){const s=document.createElement('span'),sz=(Math.random()*3.5+2).toFixed(1);s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(Math.random()*7+7).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s`;sw.appendChild(s)}})();
 const SN='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',MN='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 const apTh=l=>{document.body.classList.toggle('lt',l);thi.innerHTML=l?MN:SN;tht.textContent=l?'Тёмная':'Светлая'};
 const tglTh=()=>{const l=!document.body.classList.contains('lt');apTh(l);try{localStorage.setItem('fx_th',l?'lt':'dk')}catch(e){}};
 try{if(localStorage.getItem('fx_th')==='lt')apTh(true)}catch(e){}
-const setC=(v,b)=>{tp.value=v;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');const isO=v==='Своя идея';cst.classList.toggle('on',isO);ct.required=isO;if(isO)ct.focus();const ph={'Благоустройство':'Новая спортплощадка, освещение сквера или велодорожка...','Транспорт':'Новый маршрут автобуса, умный светофор или парковка...','Экология':'Раздельный сбор отходов, высадка деревьев или очистка пруда...','Соцсфера':'Кружки для молодёжи, поддержка семей или доступная среда...','Цифровизация':'Городское приложение, онлайн-запись или бесплатный Wi-Fi...','Своя идея':'Подробно опишите вашу инициативу и какую пользу она принесёт...'};ds.placeholder=ph[v]||ph['Своя идея']};
+const setC=(v,b)=>{tp.value=v;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');const isO=v==='Своя идея';cst.classList.toggle('on',isO);ct.required=isO;if(isO)ct.focus();const ph={'Благоустройство':'Новая спортплощадка, ледовый городок или освещение сквера...','Транспорт':'Новый маршрут автобуса, умный светофор или парковка...','Экология':'Раздельный сбор отходов, высадка ёлок или очистка пруда...','Соцсфера':'Кружки для молодёжи, поддержка семей или доступная среда...','Цифровизация':'Городское приложение, онлайн-запись или бесплатный Wi-Fi...','Своя идея':'Подробно опишите вашу новогоднюю инициативу и какую пользу она принесёт...'};ds.placeholder=ph[v]||ph['Своя идея']};
 const getGeo=()=>{const s=gb.querySelector('span');if(!navigator.geolocation)return alert('Нет GPS');s.textContent='...';navigator.geolocation.getCurrentPosition(p=>{ad.value=`${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;s.textContent='Готово'},()=>{s.textContent='Мои координаты';alert('Нет доступа к GPS')})};
 const getDist=()=>{const s=rb.querySelector('span');if(!navigator.geolocation)return alert('Нет GPS');s.textContent='...';navigator.geolocation.getCurrentPosition(async p=>{try{const u='https://nominatim.'+'openstreetmap.org/reverse?format=json&lat='+p.coords.latitude+'&lon='+p.coords.longitude+'&accept-language=ru';const r=await fetch(u),d=await r.json(),a=d.address||{},dist=a.city_district||a.district||a.county||a.suburb||a.municipality||'';if(dist){rn.value=dist;s.textContent='Готово'}else{s.textContent='Определить район';alert('Не удалось определить район')}}catch(e){s.textContent='Определить район';alert('Ошибка сети')}},()=>{s.textContent='Определить район';alert('Нет доступа к GPS')})};
 const setFb=v=>{needFb=v;fbYes.classList.toggle('on',v);fbNo.classList.toggle('on',!v);fbSub.classList.toggle('hd',!v);fbVal.required=v;if(!v)fbVal.value=''};
