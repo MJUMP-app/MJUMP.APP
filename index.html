@@ -10,10 +10,10 @@
 <style>
 :root{
   --bg:url('https://yandex.net');
-  --hero-banner:url('https://avatars.mds.yandex.net/get-altay/22243000/2a000001a2708d93c9efba59cc0740317eaa/M');
+  --hero-banner:url('https://avatars.mds.yandex.net/get-altay/22243000/2a000001a2708d93c9efba59cc0740317eaa/L');
   /* СЮДА ВСТАВЛЯЙ ССЫЛКИ НА КАРТИНКИ ДЛЯ КАРТОЧЕК ИДЕЙ */
   --cat-img-1:url('https://avatars.mds.yandex.net/get-altay/18791287/2a000001a274f6ab02a561c2bd41ba00f701/L');
-  --cat-img-2:url('https://avatars.mds.yandex.net/get-altay/20814141/2a000001a274f4b8593f49e6ddc8ba02dde2/S');
+  --cat-img-2:url('https://avatars.mds.yandex.net/get-altay/22329095/2a000001a279ab4f64f550bdfd739a3b5a9b/L');
   --cat-img-3:url('https://avatars.mds.yandex.net/get-altay/20692571/2a000001a274f4befea343f32ffef11aaad9/L');
   --cat-img-4:url('https://avatars.mds.yandex.net/get-altay/22604145/2a000001a274f4a9ea86f04365f580b8c847/L');
   --cat-img-5:url('https://avatars.mds.yandex.net/get-altay/22058774/2a000001a274f4a3521823e457fefc579dbc/L');
@@ -200,26 +200,12 @@ body{
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
-
-
-
-
-
-  font-weight:900;
-  line-height:1.1;
-  letter-spacing:0;
-  text-transform:uppercase;
-  white-space:nowrap;
-  background:linear-gradient(115deg, #E0F7FA 0%, #67E8F9 28%, #06B6D4 58%, #2DD4BF 80%, #0284C7 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-
 .cat.on{
-  border:1.5px solid rgba(255,255,255,.88);
+  border:1.5px solid #FFFFFF;
+  box-shadow:0 0 18px rgba(255,255,255,.38), inset 0 0 10px rgba(255,255,255,.15);
 }
 .cat.on .cat-img{
-  border-bottom-color:rgba(255,255,255,.45);
+  border-bottom-color:rgba(255,255,255,.55);
 }
 .bento-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 .bento-card{
@@ -341,7 +327,6 @@ body.lt .cat-img{border-bottom-color:rgba(255,255,255,.14)}
 body.lt .cat-title-box{background:linear-gradient(180deg, #091524 0%, #050C16 100%)}
 body.lt .cat.on{border:1.5px solid #FFFFFF;box-shadow:0 6px 18px rgba(2,132,199,.25)}
 body.lt .n,body.lt .st-num{background:rgba(0,180,155,.16);border:1px solid rgba(0,168,146,.45);color:#008F7C}
-
 body.lt input,body.lt textarea{background:rgba(255,255,255,.84);border-color:rgba(15,23,42,.14);color:#0F172A}
 body.lt .fb-box,body.lt .st{background:rgba(255,255,255,.68);border-color:rgba(15,23,42,.1)}
 body.lt .fb-opt,body.lt .way{background:rgba(255,255,255,.8);border-color:rgba(15,23,42,.12);color:#334155}
@@ -405,7 +390,7 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
 
   <section class="hero-bento">
     <div class="bot-banner">
-      <img id="lg" src="https://avatars.mds.yandex.net/get-altay/22015404/2a000001a270627ca804900fc1ff7583d570/M" alt="Новатор">
+      <img id="lg" src="https://avatars.mds.yandex.net/get-altay/22015404/2a000001a270627ca804900fc1ff7583d570/L" alt="Новатор">
     </div>
     <div class="hero-info">
       <div class="hero-tag"><span class="pulse-dot"></span>Пермский край • Новогодний банк идей 24/7</div>
@@ -516,7 +501,7 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
         <button class="btn" id="bt">Предложить идею</button>
       </form>
       <div class="ok" id="ok">
-        <div class="ok-i"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg></div>
+        <div class="ok-i"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
         <h2>Новогодняя идея принята!</h2>
         <p>Предложение передано в Пермский штаб партии «Новые люди».</p>
         <button class="btn" onclick="rstF()">Загадать ещё проект</button>
@@ -562,7 +547,7 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
 </div>
 
 <script>
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzNb0U-VCxBImVSnH50CcuZvhnGoFx_g6CG4CUVETp0sI0YgEwDNL7eegNSogUPRdzP/exec';
+const SCRIPT_URL='https://google.com';
 let selF=[],needFb=true,fbWay='Телефон';
 (()=>{const sw=document.getElementById('snow');if(!sw)return;for(let i=0;i<26;i++){const s=document.createElement('span'),sz=(Math.random()*3.5+2).toFixed(1);s.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(Math.random()*7+7).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s`;sw.appendChild(s)}})();
 const SN='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',MN='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
