@@ -12,12 +12,15 @@
   --bg:url('https://yandex.net');
   --hero-banner:url('https://avatars.mds.yandex.net/get-altay/22093969/2a000001a27a6b55552c804743689338f2f9/M');
   /* СЮДА ВСТАВЛЯЙ ССЫЛКИ НА КАРТИНКИ ДЛЯ КАРТОЧЕК ИДЕЙ */
-  --cat-img-1:url('https://avatars.mds.yandex.net/get-altay/18791287/2a000001a274f6ab02a561c2bd41ba00f701/L');
+   --cat-img-1:url('https://avatars.mds.yandex.net/get-altay/18791287/2a000001a274f6ab02a561c2bd41ba00f701/L');
   --cat-img-2:url('https://avatars.mds.yandex.net/get-altay/22329095/2a000001a279ab4f64f550bdfd739a3b5a9b/L');
   --cat-img-3:url('https://avatars.mds.yandex.net/get-altay/20692571/2a000001a274f4befea343f32ffef11aaad9/L');
   --cat-img-4:url('https://avatars.mds.yandex.net/get-altay/22604145/2a000001a274f4a9ea86f04365f580b8c847/L');
   --cat-img-5:url('https://avatars.mds.yandex.net/get-altay/22058774/2a000001a274f4a3521823e457fefc579dbc/L');
   --cat-img-6:url('https://avatars.mds.yandex.net/get-altay/20947424/2a000001a274f4b1ffeffa3cea3668d62f7c/L');
+  /* СЮДА ВСТАВЬ ПРЯМЫЕ ССЫЛКИ НА КРУГЛЫЕ ЛОГОТИПЫ TELEGRAM И MAX */
+  --tg-logo:url('https://avatars.mds.yandex.net/i?id=dd9315fd67fa9f91cbe5216e9aa136c45ae8f817-12499725-images-thumbs&n=13');
+  --max-logo:url('https://avatars.mds.yandex.net/i?id=00b81cb3b95ffbe11d33064cca157b4d050772ce-5234731-images-thumbs&n=13');
   --teal:#00E5C7;
   --teal-d:#00B8A0;
   --ice:#A5FFF6;
@@ -249,10 +252,22 @@ textarea{resize:vertical;min-height:72px}
 .fb-sub{margin-top:9px}.fb-sub.hd{display:none}
 .fb-ways{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
 .way{
-  padding:7px 6px;border-radius:9px;border:1px solid var(--border);background:rgba(6,12,20,.58);
-  color:#94A3B8;font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:.15s;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 8px;border-radius:10px;border:1px solid var(--border);background:rgba(6,12,20,.58);
+  color:#94A3B8;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;
 }
 .way.on{border-color:var(--teal);background:rgba(0,229,199,.22);color:var(--ice)}
+.way-ic{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  border:1px solid rgba(165,255,246,.32);
+}
+.way-tg{background-image:var(--tg-logo)}
+.way-max{background-image:var(--max-logo)}
+.way-svg{background:rgba(0,229,199,.16);color:var(--ice)}
+.way.on .way-svg{background:var(--teal);color:#03120F;border-color:var(--teal)}
+.way-svg svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .fz-lbl{display:flex;align-items:flex-start;gap:9px;margin:4px 0 14px;cursor:pointer;font-size:11.5px;color:#94A3B8;line-height:1.35;user-select:none}
 .fz-lbl input{width:17px;height:17px;margin-top:1px;accent-color:var(--teal);flex-shrink:0;cursor:pointer;box-shadow:none}
 .geo{
@@ -331,10 +346,14 @@ body.lt input,body.lt textarea{background:rgba(255,255,255,.84);border-color:rgb
 body.lt .fb-box,body.lt .st{background:rgba(255,255,255,.68);border-color:rgba(15,23,42,.1)}
 body.lt .fb-opt,body.lt .way{background:rgba(255,255,255,.8);border-color:rgba(15,23,42,.12);color:#334155}
 body.lt .fb-opt.on,body.lt .way.on{background:rgba(0,229,199,.24);border-color:#00A892;color:#03120F}
+body.lt .way-ic{border-color:rgba(15,23,42,.15)}
+body.lt .way-svg{background:rgba(0,180,155,.16);color:#008F7C}
+body.lt .way.on .way-svg{background:#00A892;color:#FFFFFF;border-color:#00A892}
 body.lt .fz-lbl{color:#475569}
 body.lt .geo{background:rgba(0,180,155,.14);border-color:rgba(0,168,146,.35);color:#008F7C}
 body.lt .fl{background:rgba(255,255,255,.68);border-color:rgba(0,168,146,.5);color:#008F7C}
 body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E293B}
+
 @media(min-width:840px){
   body{padding:24px 24px 48px}
   .app-shell{gap:18px}
@@ -398,6 +417,7 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
       <p class="hero-caption">Веб - сайт гражданских инициатив. Загадайте проект по развитию города и края к Новогоднему сезону — мы поможем воплотить его в жизнь.</p>
     </div>
   </section>
+
   <!-- ОТДЕЛЬНЫЙ ПРОЗРАЧНЫЙ БЛОК ВЕРТИКАЛЬНЫХ КАРТОЧЕК ИДЕЙ -->
   <section class="cats-wrap" aria-label="Направления идей">
     <div class="sec-lbl"><span class="n">1</span>Выберите направление или впишите своё</div>
@@ -418,6 +438,7 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
         <div class="cat-img" style="background-image:var(--cat-img-4)"></div>
         <div class="cat-title-box"><span class="cat-title">Соцсфера</span></div>
       </button>
+
       <button type="button" class="cat" onclick="setC('Цифровизация',this)">
         <div class="cat-img" style="background-image:var(--cat-img-5)"></div>
         <div class="cat-title-box"><span class="cat-title">Цифровизация</span></div>
@@ -485,15 +506,26 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
           </div>
           <div class="fb-sub" id="fbSub">
             <div class="fb-ways">
-              <button type="button" class="way on" onclick="setWay('Телефон',this)">Телефон</button>
-              <button type="button" class="way" onclick="setWay('Почта',this)">Почта</button>
-              <button type="button" class="way" onclick="setWay('Telegram',this)">Telegram</button>
-              <button type="button" class="way" onclick="setWay('Max',this)">Max</button>
+              <button type="button" class="way on" onclick="setWay('Телефон',this)">
+                <span class="way-ic way-svg"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span>Телефон</span>
+              </button>
+              <button type="button" class="way" onclick="setWay('Почта',this)">
+                <span class="way-ic way-svg"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                <span>Почта</span>
+              </button>
+              <button type="button" class="way" onclick="setWay('Telegram',this)">
+                <span class="way-ic way-tg"></span>
+                <span>Telegram</span>
+              </button>
+              <button type="button" class="way" onclick="setWay('Max',this)">
+                <span class="way-ic way-max"></span>
+                <span>MAX</span>
+              </button>
             </div>
             <input id="fbVal" placeholder="+7 (999) 000-00-00" required>
           </div>
         </div>
-
         <label class="fz-lbl">
           <input type="checkbox" id="fz" required>
           <span>Я даю согласие на обработку персональных данных в соответствии со ст. 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных»</span>
@@ -545,7 +577,6 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
     </button>
   </nav>
 </div>
-
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzNb0U-VCxBImVSnH50CcuZvhnGoFx_g6CG4CUVETp0sI0YgEwDNL7eegNSogUPRdzP/exec';
 let selF=[],needFb=true,fbWay='Телефон';
@@ -570,3 +601,4 @@ f.onsubmit=async e=>{e.preventDefault();bt.disabled=1;bt.textContent='Отпра
 </script>
 </body>
 </html>
+
