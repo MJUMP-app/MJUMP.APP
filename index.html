@@ -460,11 +460,11 @@ body.lt .fi-it{background:rgba(255,255,255,.88);border-color:#CBD5E1;color:#1E29
 
         <div class="row-split">
           <div class="fg">
-            <label>Ваш регион</label>
-            <input id="rg" value="Пермский край" required>
+            <label>Ваш город</label>
+            <input id="rg" value="г.Пермь" required>
           </div>
           <div class="fg">
-            <label>Район или округ</label>
+            <label>Ваш район</label>
             <input id="rn" placeholder="Мотовилихинский, Ленинский..." required>
             <button type="button" class="geo" id="rb" onclick="getDist()">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -596,7 +596,7 @@ const setWay=(w,b)=>{fbWay=w;document.querySelectorAll('.way').forEach(x=>x.clas
 const rndF=()=>{fls.innerHTML='';selF.forEach((f,i)=>{const d=document.createElement('div');d.className='fi-it';const isI=f.type.startsWith('image/'),u=isI?URL.createObjectURL(f):'';d.innerHTML=`<div class="fi-l">${isI?`<img class="fi-th" src="${u}">`:`<div class="fi-th">VID</div>`}<span class="fi-nm">${f.name}</span></div><button type="button" class="fi-rm" onclick="delF(${i})" title="Удалить">✕</button>`;if(isI)d.querySelector('img').onload=()=>URL.revokeObjectURL(u);fls.appendChild(d)});fl.classList.toggle('hd',selF.length>=2);ft.textContent=selF.length===1?'Добавить ещё 1 файл':'Прикрепить фото или видео'};
 const addF=l=>{const inc=Array.from(l);if(selF.length+inc.length>2)return alert('Макс. 2 файла');selF.push(...inc);fi.value='';rndF()};
 const delF=i=>{selF.splice(i,1);rndF()};
-const rstF=()=>{f.reset();rg.value='Пермский край';selF=[];rndF();cst.classList.remove('on');ct.required=false;document.querySelectorAll('.cat').forEach((x,i)=>x.classList.toggle('on',i===0));tp.value='Благоустройство';setFb(true);setWay('Телефон',document.querySelector('.way'));ok.style.display='none';f.style.display='block'};
+const rstF=()=>{f.reset();rg.value='г.Пермь';selF=[];rndF();cst.classList.remove('on');ct.required=false;document.querySelectorAll('.cat').forEach((x,i)=>x.classList.toggle('on',i===0));tp.value='Благоустройство';setFb(true);setWay('Телефон',document.querySelector('.way'));ok.style.display='none';f.style.display='block'};
 fi.onchange=()=>addF(fi.files);fl.ondragover=e=>{e.preventDefault();fl.classList.add('dg')};fl.ondragleave=()=>fl.classList.remove('dg');fl.ondrop=e=>{e.preventDefault();fl.classList.remove('dg');if(e.dataTransfer.files.length)addF(e.dataTransfer.files)};
 const zipImg=f=>new Promise(res=>{if(!f.type.startsWith('image/'))return res(f);const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);let w=img.width,h=img.height,m=1600;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m}else{w=Math.round(w*m/h);h=m}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',0.82)};img.onerror=()=>res(f);img.src=u});
 const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:f.name,type:f.type,data:r.result});r.onerror=rej;r.readAsDataURL(f)});
